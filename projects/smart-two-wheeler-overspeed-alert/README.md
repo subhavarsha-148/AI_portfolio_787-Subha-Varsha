@@ -1,53 +1,49 @@
-# Smart Two-Wheeler Overspeed Detection and Automatic Alert System
+# Smart Two-Wheeler Overspeed Detection, Automatic Deceleration and Alert System
 
 ## Project overview
-This academic project explores a system that detects overspeed conditions in a two-wheeler, reduces the motor speed automatically, and sends an SMS alert to a designated contact.
+An Arduino Uno-based academic prototype designed to detect wheel overspeed, demonstrate automatic motor-speed reduction through PWM control, and send an SMS alert to a designated contact.
 
 **Project type:** Academic project (Universal Human Values subject)
 
-## Objectives
-- Detect when the measured wheel speed exceeds a defined threshold.
-- Trigger an automatic speed-reduction response.
-- Notify a designated contact through an SMS alert.
-- Display speed/status information to the user.
-
-## Proposed hardware
+## Hardware and modules
 - Arduino Uno
-- IR sensor for speed detection (the prototype uses IR, not Hall-effect)
-- L298N motor driver and DC motor with wheel
+- IR sensor for wheel-speed pulse detection
+- Motor driver and DC motor with wheel
+- PWM motor control for the speed-reduction demonstration
 - GSM module with SIM for SMS notification
-- 16x2 I2C LCD
-- Buzzer and LED
+- 16x2 I2C LCD for status display
+- Buzzer and LED for local alerts
 - Separate power supply for the GSM module
 
-The repository includes a reference pin map that must be checked against the final prototype wiring before uploading firmware.
-
 ## System workflow
-1. The IR sensor detects wheel rotation.
-2. The Arduino processes the sensor pulses and estimates rotational speed.
-3. The measured speed is compared with the configured limit.
-4. When overspeed is detected, the controller commands speed reduction through the motor driver.
+1. The IR sensor detects wheel rotation and provides pulses to the Arduino.
+2. The Arduino processes the pulses to estimate rotational speed.
+3. The measured speed is compared with the configured overspeed threshold.
+4. When overspeed is detected, the Arduino changes the PWM motor-control output to demonstrate automatic speed reduction through the motor driver.
 5. The GSM module sends an SMS alert to the configured contact.
-6. The LCD and alert indicators communicate the system status.
+6. The LCD, buzzer and LED provide status and local alerts.
 
 ## Prototype photograph
 
-![Project prototype showing the LCD, motor/wheel and wiring](docs/prototype-photo.jpg)
+![Actual project prototype showing Arduino Uno, LCD, IR sensor, motor and GSM/motor-driver modules](docs/prototype-photo.jpg)
 
-The photograph is taken from the project's submitted report and shows part of the physical demonstration setup.
+The photograph shows the physical demonstration setup used for the academic project.
 
-## Repository structure
+## Repository contents
 - [System overview](docs/system-overview.md)
 - [Hardware notes](hardware/README.md)
 - [Firmware notes](firmware/README.md)
 - [Arduino reference sketch](firmware/overspeed_alert_system_reference.ino)
 - [Pin configuration and verification notes](firmware/PIN_CONFIGURATION.md)
 
-## Current status
-The repository contains project documentation, a prototype photograph, and a reconstructed Arduino reference sketch based on the project details discussed earlier. The sketch is not claimed to be the exact original tested program. Verify the pin map, sensor pulse polarity, LCD address, and GSM settings against the physical prototype before use.
+## Implementation note
+The repository includes project documentation and a reconstructed Arduino reference sketch based on the available project details. The sketch is not represented as the exact original tested program. Verify the pin map, sensor pulse polarity, pulses per revolution, LCD address and GSM settings against the physical prototype before use.
+
+## Safety note
+This is a low-voltage DC motor demonstration prototype. It is not a validated vehicle braking, throttle or ignition-control system and must not be connected to a road-going vehicle.
 
 ## Future scope
-Possible extensions include GPS-based location sharing, a mobile application, cloud-based monitoring, and additional vehicle-safety features. These are future ideas, not implemented features.
+Possible extensions include GPS-based location sharing, a mobile application and cloud-based monitoring. These are future ideas, not implemented features.
 
 ## Author
 A. Subha Varsha  
