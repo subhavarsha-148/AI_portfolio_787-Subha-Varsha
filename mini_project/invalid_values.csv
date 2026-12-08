@@ -1,0 +1,2 @@
+sku,product_name,supplier,stock_on_hand,avg_daily_sales,lead_time_days,unit_cost
+SKU201,Test Product,Test Supplier,abc,5,3,100
